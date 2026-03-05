@@ -1,0 +1,22 @@
+{
+  "name": "fake-ecommerce-backend",
+  "version": "1.0.0",
+  "description": "Fake ecommerce backend for API automation testing",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "node server/index.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "fake-api",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
