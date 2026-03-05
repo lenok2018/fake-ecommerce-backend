@@ -1,0 +1,35 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5NjZkZWY1NC04MzA0LTQ0NDQtOTJiMi02ZjI3ZDQ1OWM2MGYiLCJlbWFpbCI6ImFkbWluQHN0b3JlLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MjYzODQyMjg2NiwiZXhwIjoxNzcyNzI0ODIyODY2fQ.p_IaxoGUlU4kgPHXqx0Ru3ok50pKzfwlkQsfGi6mwVo
+
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@store.com",
+  "password": "admin123"
+}
+
+### Get Users
+GET http://localhost:3000/api/users
+Authorization: Bearer {{token}}
+
+### Update User info
+PUT http://localhost:3000/api/users/ad7f1117-e410-4c78-9017-19c8ecfa280f
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "firstName": "Olena",
+    "lastName": "Gulenko",
+    "email": "newolena@email.com"
+}
+
+### Register New User
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Harry",
+    "lastName": "Potter",
+    "email": "harry@example.com",
+    "password": "Harryword"
+}
