@@ -11,6 +11,12 @@ npm run server
 
 Сервер стартує на `http://localhost:3000` (або `PORT` з env).
 
+## OpenAPI Spec
+
+Повна OpenAPI 3.0.3 специфікація доступна у файлі [`openapi.yaml`](../openapi.yaml) в корені проєкту.  
+Усі ендпоінти задокументовані з request/response schemas, статус-кодами та параметрами.  
+Також кожен роут у `server/routes/*.js` має `@openapi` JSDoc-блок.
+
 ---
 
 ## Seed Users (акаунти за замовчуванням)

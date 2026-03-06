@@ -7,7 +7,54 @@ const { validate } = require('../middleware/validate');
 // All cart routes require authentication
 router.use(authenticate);
 
-// GET /api/cart
+/**
+ * @openapi
+ * /api/cart:
+ *   get:
+ *     tags:
+ *       - Cart
+ *     summary: Get current user's cart
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Cart contents
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                         format: uuid
+ *                       productId:
+ *                         type: string
+ *                       quantity:
+ *                         type: integer
+ *                       product:
+ *                         type: object
+ *                         nullable: true
+ *                       total:
+ *                         type: number
+ *                 totalItems:
+ *                   type: integer
+ *                 cartTotal:
+ *                   type: number
+ *       401:
+ *         description: Authorization token required
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 router.get('/', (req, res) => {
   const cartItems = store.getCart(req.user.id);
 
@@ -30,7 +77,75 @@ router.get('/', (req, res) => {
   });
 });
 
-// POST /api/cart/items
+/**
+ * @openapi
+ * /api/cart/items:
+ *   post:
+ *     tags:
+ *       - Cart
+ *     summary: Add item to cart
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - productId
+ *               - quantity
+ *             properties:
+ *               productId:
+ *                 type: string
+ *               quantity:
+ *                 type: integer
+ *                 minimum: 1
+ *     responses:
+ *       201:
+ *         description: Cart item added
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                   format: uuid
+ *                 productId:
+ *                   type: string
+ *                 quantity:
+ *                   type: integer
+ *       400:
+ *         description: Insufficient stock
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                 available:
+ *                   type: integer
+ *       401:
+ *         description: Authorization token required
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *       404:
+ *         description: Product not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 router.post(
   '/items',
   validate({
@@ -54,7 +169,68 @@ router.post(
   },
 );
 
-// PUT /api/cart/items/:id
+/**
+ * @openapi
+ * /api/cart/items/{id}:
+ *   put:
+ *     tags:
+ *       - Cart
+ *     summary: Update cart item quantity
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - quantity
+ *             properties:
+ *               quantity:
+ *                 type: integer
+ *                 minimum: 1
+ *     responses:
+ *       200:
+ *         description: Updated cart item
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                   format: uuid
+ *                 productId:
+ *                   type: string
+ *                 quantity:
+ *                   type: integer
+ *       401:
+ *         description: Authorization token required
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *       404:
+ *         description: Cart item not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 router.put(
   '/items/:id',
   validate({
@@ -73,7 +249,44 @@ router.put(
   },
 );
 
-// DELETE /api/cart/items/:id
+/**
+ * @openapi
+ * /api/cart/items/{id}:
+ *   delete:
+ *     tags:
+ *       - Cart
+ *     summary: Remove item from cart
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     responses:
+ *       204:
+ *         description: Cart item removed
+ *       401:
+ *         description: Authorization token required
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *       404:
+ *         description: Cart item not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 router.delete('/items/:id', (req, res) => {
   const removed = store.removeCartItem(req.user.id, req.params.id);
   if (!removed) {

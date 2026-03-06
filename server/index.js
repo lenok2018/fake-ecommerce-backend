@@ -30,12 +30,49 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/search', searchRoutes);
 
-// Health check
+/**
+ * @openapi
+ * /api/health:
+ *   get:
+ *     tags:
+ *       - System
+ *     summary: Health check
+ *     responses:
+ *       200:
+ *         description: Server is running
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                 timestamp:
+ *                   type: string
+ *                   format: date-time
+ */
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Reset store (useful for tests)
+/**
+ * @openapi
+ * /api/reset:
+ *   post:
+ *     tags:
+ *       - System
+ *     summary: Reset store to initial seed data
+ *     responses:
+ *       200:
+ *         description: Store reset successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ */
 app.post('/api/reset', (req, res) => {
   store.reset();
   seedData(store);

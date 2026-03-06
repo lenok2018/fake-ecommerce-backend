@@ -1,4 +1,4 @@
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5NjZkZWY1NC04MzA0LTQ0NDQtOTJiMi02ZjI3ZDQ1OWM2MGYiLCJlbWFpbCI6ImFkbWluQHN0b3JlLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MjYzODQyMjg2NiwiZXhwIjoxNzcyNzI0ODIyODY2fQ.p_IaxoGUlU4kgPHXqx0Ru3ok50pKzfwlkQsfGi6mwVo
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJkZTMxZjVlOS03NTgyLTRiZmMtYjQ1YS1jYTVkOWU2NDk4NGIiLCJlbWFpbCI6ImFkbWluQHN0b3JlLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MjcyNDkxNDU3NiwiZXhwIjoxNzcyODExMzE0NTc2fQ.vpOIXovyVSIHmVvZD8aF8BlaV-8lRiZxQhOvOy76zq8
 
 POST http://localhost:3000/api/auth/login
 Content-Type: application/json
@@ -13,7 +13,7 @@ GET http://localhost:3000/api/users
 Authorization: Bearer {{token}}
 
 ### Update User info
-PUT http://localhost:3000/api/users/ad7f1117-e410-4c78-9017-19c8ecfa280f
+PUT http://localhost:3000/api/users/fd3fd7e2-c9b7-4579-8c15-ddb7669d1bbf
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
